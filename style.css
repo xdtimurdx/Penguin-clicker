@@ -1,0 +1,28 @@
+:root {
+    --bg-color: #161026;
+    --surface-color: #23193D;
+    --text-main: #F3E8FF;
+    --text-muted: #a78bfa;
+    --primary:#9333ea;
+    --seconday: #7e22ce;
+    --border: #3b2d5e;
+    --button: #c3adc3;
+
+}
+
+body {
+    background-color: var(--bg-color);
+}
+
+.button {
+    height: 300px;
+    width: 300px;
+    background-color: var(--button);
+    border: 5px solid var(--border);
+    border-radius: 50%;
+
+    position: fixed;
+    top:50%;
+    left:50%;
+    transform: translate(-50%, -50%)
+}

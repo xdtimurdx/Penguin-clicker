@@ -12,6 +12,10 @@
 
 body {
     background-color: var(--bg-color);
+
+    background-image: url(images/background.avif);
+    background-size: cover;
+    min-height: 100vh;
 }
 
 .button {
@@ -20,9 +24,72 @@ body {
     background-color: var(--button);
     border: 5px solid var(--border);
     border-radius: 50%;
-
+    
+    display: flex;
     position: fixed;
     top:50%;
     left:50%;
-    transform: translate(-50%, -50%)
+    transform: translate(-50%, -50%) scale(1);
+    transition: transform 0.08s ease;
+    animation: spin 10s linear infinite;
+    
+}
+
+.clickerimg {
+    margin-left: 35px;
+    margin-top: 15px;
+    height: 200px;
+    width: auto;
+}
+
+@keyframes spin {
+    from {
+        transform: (-50%, -50%) rotate(0deg);
+    }
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+.button:active,
+.button.pop {
+    transform: translate(-50%, -50%) scale(1.12);
+}
+
+.button img {
+    width: 75%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    animation: spin-img 4s linear infinite;
+}
+
+@keyframes spin-img {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+#score {
+    color: var(--text-main);
+    font-size: 50px;
+    margin-top: 20px;
+    text-align: center;
+    background-color: var(--primary);
+    margin: 0 auto;
+    border: 5px solid var(--border);
+    border-radius: 5px;
+    width: fit-content;
+
+    position: fixed; 
+    top: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding-left: 10px;
+    padding-right: 10px;
+
+
 }

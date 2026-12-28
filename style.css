@@ -176,11 +176,15 @@ body {
 #settingpopup {
     display: none;
     position: fixed;
-    top: 50%;
-    left: 50;
+    text-align: center;
+    top: 0;
+    left: 0;
 
 
     background-color: var(--primary);
     border: 2px solid var(--border);
+
+    height: 100px;
+    width: 100px;
 
 }

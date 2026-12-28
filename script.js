@@ -116,5 +116,5 @@ loadgame();
 
 
 function popup() {
-    document.getelementById('settingpopup').style.display = "flex"
+    document.getElementById('settingpopup').style.display = "flex"
 }

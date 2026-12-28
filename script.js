@@ -39,6 +39,7 @@ clicker.addEventListener('click', () => {
 clicker.addEventListener('click', () => {
     score = score += clickpower;
     scoredisplay.textContent = score;
+    savegame();
 });
 
 buyclick.addEventListener('click', () => {
@@ -51,6 +52,7 @@ buyclick.addEventListener('click', () => {
        scoredisplay.textContent = score;
        doublepricedisplay.textContent = doubleprice;
        doubleleveldisplay.textContent = doublelevel;
+       savegame();
     }
 
 
@@ -65,6 +67,7 @@ buyautobtn.addEventListener('click', () => {
         scoredisplay.textConetent = score;
         autopricedisplay.textContent = autoprice;
         autoleveldisplay.textContent = autolevel;
+        savegame();
     }
 });
 
@@ -75,3 +78,43 @@ setInterval(()=> {
         scoredisplay.textContent = score;
     }
 },1000);
+
+
+function savegame () {
+    const gamedata = {
+        score: score,
+        clickpower: clickpower,
+        doubleprice: doubleprice,
+        doublelevel: doublelevel,
+        autoprice: autoprice,
+        autolevel: autolevel,
+    };
+
+    localStorage.setItem('PenguinClickerSave', JSON.stringify(gamedata));
+}
+
+function loadgame () {
+    const saved = localStorage.getItem('PenguinClickerSave');
+    if (saved) {
+        const gameData = JSON.parse(saved);
+        score = gameData.score;
+        clickpower = gameData.clickpower;
+        doubleprice = gameData.doubleprice;
+        doublelevel = gameData.doublelevel;
+        autoprice = gameData.autoprice;
+        autolevel = gameData.autolevel;
+    }
+
+    scoredisplay.textContent = score;
+    doublepricedisplay.textContent = doubleprice;
+    doubleleveldisplay.textContent = doublelevel;
+    autopricedisplay.textContent = autoprice;
+    autoleveldisplay.textContent = autolevel;
+}
+
+loadgame();
+
+
+function popup() {
+    document.getelementById('settingpopup').style.display = "flex"
+}

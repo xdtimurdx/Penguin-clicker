@@ -156,3 +156,31 @@ body {
     border-radius: 5px;
 }
 
+.settingsbtn {
+    background-color: var(--primary);
+    text-align: 2px;
+    padding: 5px;
+    border: 2px solid var(--border);
+    border-radius: 5px;
+    margin-bottom: 50px;
+    cursor: pointer;
+}
+
+.settingsbtn:hover {
+    transform: scale(1.1);
+}
+.settingsbtn:active {
+    transform: scale(0.9);
+}
+
+#settingpopup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50;
+
+
+    background-color: var(--primary);
+    border: 2px solid var(--border);
+
+}

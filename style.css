@@ -4,7 +4,7 @@
     --text-main: #F3E8FF;
     --text-muted: #a78bfa;
     --primary:#9333ea;
-    --seconday: #7e22ce;
+    --secondary: #7e22ce;
     --border: #3b2d5e;
     --button: #c3adc3;
     --exit: #ea3379b7;
@@ -192,6 +192,9 @@ body {
 
     height: 600px;
     width: 500px;
+
+    border: 2px solid var(--border);
+    border-radius: 15px;
 }
 
 .exit {
@@ -226,4 +229,43 @@ body {
     left: 0;
     width: 1000%;
     height:1000%;
+}
+
+#reset {
+    height: 100px;
+    width: 100px;
+    display: flex;
+    position:relative;
+    background-color: var(--secondary);
+    color: var(--text-main);
+    text-align: center;
+    margin-left: 50%;
+
+
+}
+
+.settingbox {
+    background-color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    gap:10px;
+    position: fixed;
+
+    justify-content: center;
+    align-items:center;
+    padding:10px;
+    padding: 5px 10px;
+    font-size:large;
+
+    height: 450px;
+    width: 450px;
+
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -44%);
+
+}
+
+#reset {
+    
 }

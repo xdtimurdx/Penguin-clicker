@@ -116,5 +116,11 @@ loadgame();
 
 
 function popup() {
-    document.getElementById('settingpopup').style.display = "flex"
+    document.getElementById('settingpopup').style.display = "flex";
+    document.getElementById('overlaybg').style.display = "block";
+}
+
+function exit() {
+    document.getElementById('settingpopup').style.display = "none";;
+    document.getElementById('overlaybg').style.display = "none";;
 }

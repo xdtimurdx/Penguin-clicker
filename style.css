@@ -7,6 +7,10 @@
     --seconday: #7e22ce;
     --border: #3b2d5e;
     --button: #c3adc3;
+    --exit: #ea3379b7;
+    --exit-border: #5e2d48;
+
+
 
 }
 
@@ -33,7 +37,6 @@ body {
     
     background-color: var(--button);
     border: 5px solid var(--border);
-    
     
 }
 
@@ -83,7 +86,7 @@ body {
     font-size: 50px;
     margin-top: 20px;
     text-align: center;
-    background-color: var(--primary);
+    background-color:(#ffffff);
     margin: 0 auto;
     border: 5px solid var(--border);
     border-radius: 5px;
@@ -175,16 +178,52 @@ body {
 
 #settingpopup {
     display: none;
-    position: fixed;
+    position:fixed;
     text-align: center;
-    top: 0;
-    left: 0;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    
+    align-items:center;
 
 
     background-color: var(--primary);
     border: 2px solid var(--border);
 
-    height: 100px;
-    width: 100px;
+    height: 600px;
+    width: 500px;
+}
 
+.exit {
+    
+    display:flex;
+    position:absolute;
+    justify-content: center;
+    transform: none;
+    align-items: center;
+    padding:10px;
+    padding-top, padding-bottom: 5px;
+    font-size:large;
+
+    height: 50px;
+    width: auto;
+
+    top: 40px;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    
+    background-color: var(--exit);
+    border: 3px solid var(--exit-border);
+    border-radius: 5px;
+}
+
+
+#overlaybg {
+    background-color: rgba(0,0,0,0.6);
+    display:none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 1000%;
+    height:1000%;
 }

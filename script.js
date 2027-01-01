@@ -7,6 +7,8 @@ let doublelevel = 0;
 let autoprice = 25;
 let autolevel = 0;
 
+let totalclicks = 0;
+
 
 const clicker = document.getElementById('clicker');
 const scoredisplay = document.getElementById('score');
@@ -28,6 +30,8 @@ const savedvolume = localStorage.getItem('bgvolume');
 const parsedvolume = parseFloat(savedvolume);
 const initialvolume = Number.isFinite(parsedvolume) ? parsedvolume : 0.3;
 
+const totalclickdisplay = document.getElementById('totalclicks');
+
 
 doublepricedisplay.textContent = doubleprice;
 autopricedisplay.textContent = autoprice;
@@ -46,17 +50,13 @@ clicker.addEventListener('click', () => {
 });
 
 
-clicker.addEventListener('click', () => {
-    score += clickpower;
-    scoredisplay.textContent = score;
-    savegame();
-});
+
 
 buyclick.addEventListener('click', () => {
     if (score >= doubleprice) {
         score -= doubleprice;
         clickpower *= 2;
-        doubleprice *= 4;
+        doubleprice *= 3;
         doublelevel += 1;
     
        scoredisplay.textContent = score;
@@ -82,12 +82,6 @@ buyautobtn.addEventListener('click', () => {
 });
 
 
-setInterval(()=> {
-    if (autolevel > 0) {
-        score += autolevel;
-        scoredisplay.textContent = score;
-    }
-},1000);
 
 
 function savegame () {
@@ -98,6 +92,7 @@ function savegame () {
         doublelevel: doublelevel,
         autoprice: autoprice,
         autolevel: autolevel,
+        totalclicks: totalclicks,
     };
 
     localStorage.setItem('PenguinClickerSave', JSON.stringify(gamedata));
@@ -114,6 +109,7 @@ function loadgame () {
         doublelevel = gameData.doublelevel;
         autoprice = gameData.autoprice;
         autolevel = gameData.autolevel;
+        totalclicks = gameData.totalclicks ?? 0;
         
     }
 
@@ -128,6 +124,7 @@ function loadgame () {
     doubleleveldisplay.textContent = doublelevel;
     autopricedisplay.textContent = autoprice;
     autoleveldisplay.textContent = autolevel;
+    totalclickdisplay.textContent = totalclicks;
 }
 
 loadgame();
@@ -176,3 +173,25 @@ function startMusic() {
         localStorage.setItem('bgvolume', volumeslider.value);
 
     });
+
+
+    clicker.addEventListener('click', () => {
+        score += clickpower;
+        totalclicks += clickpower;
+
+        scoredisplay.textContent = score;
+        totalclickdisplay.textContent = totalclicks;
+        savegame();
+
+    });
+
+    setInterval(() => {
+        if (autolevel > 0) {
+            score += autolevel;
+            totalclicks += autolevel;
+
+            scoredisplay.textContent = score;
+            totalclickdisplay.textContent = totalclicks;
+        }
+    }, 1000);
+

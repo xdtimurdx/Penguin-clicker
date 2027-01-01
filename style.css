@@ -320,4 +320,19 @@ body {
 }
 
 
+#Total {
+    position: fixed;
+    display: row;
+    background-color: var(--primary);
+    text-align: center;
+    border: 2px solid var(--border);
+    border-radius: 3px;
+    padding: 3px;
+
+    margin-bottom: 340px;
+    margin-top: 45px;
+    right: 50px;
+    
+}
+
 

@@ -134,3 +134,21 @@ function resetprog() {
 
 }
 
+
+
+const bgmusic = document.getElementById("bgmusic");
+bgmusic.volume = 0.3;
+
+function startMusic() {
+    bgmusic.play().catch(() => {
+
+    });
+
+}
+
+    startMusic();
+
+    document.addEventListener('click', startMusic, {once: true});
+
+
+    

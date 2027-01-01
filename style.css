@@ -267,7 +267,7 @@ body {
     border: 3px solid var(--border);
     border-radius: 5px;
 
-    pointer: cursor;
+    cursor: pointer;
 
 }
 
@@ -292,7 +292,7 @@ body {
     border: 3px solid var(--border);
     color: var(--text-main);
 
-    pointer: cursor;
+    cursor: pointer;
     
 }
 
@@ -303,4 +303,6 @@ body {
 .github:active {
     transform: scale(0.9);
 }
+
+
 

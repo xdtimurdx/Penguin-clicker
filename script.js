@@ -125,3 +125,12 @@ function exit() {
     document.getElementById('overlaybg').style.display = "none";;
 }
 
+function resetprog() {
+    if (!confirm("You sure??!!")) {
+        return;
+    }
+        localStorage.clear();
+        location.reload();
+
+}
+

@@ -19,6 +19,16 @@ const buyautobtn = document.getElementById('buyauto');
 const autopricedisplay = document.getElementById('autoprice');
 const autoleveldisplay = document.getElementById('autolevel');
 
+const volumeslider = document.getElementById("volume-slider");
+const volumevalue = document.getElementById("volume-value");
+
+const bgmusic = document.getElementById("bgmusic");
+
+const savedvolume = localStorage.getItem('bgvolume');
+const parsedvolume = parseFloat(savedvolume);
+const initialvolume = Number.isFinite(parsedvolume) ? parsedvolume : 0.3;
+
+
 doublepricedisplay.textContent = doubleprice;
 autopricedisplay.textContent = autoprice;
 
@@ -37,7 +47,7 @@ clicker.addEventListener('click', () => {
 
 
 clicker.addEventListener('click', () => {
-    score = score += clickpower;
+    score += clickpower;
     scoredisplay.textContent = score;
     savegame();
 });
@@ -64,7 +74,7 @@ buyautobtn.addEventListener('click', () => {
         autoprice *= 2;
         autolevel += 1;
 
-        scoredisplay.textConetent = score;
+        scoredisplay.textContent = score;
         autopricedisplay.textContent = autoprice;
         autoleveldisplay.textContent = autolevel;
         savegame();
@@ -97,14 +107,22 @@ function loadgame () {
     const saved = localStorage.getItem('PenguinClickerSave');
     if (saved) {
         const gameData = JSON.parse(saved);
+
         score = gameData.score;
         clickpower = gameData.clickpower;
         doubleprice = gameData.doubleprice;
         doublelevel = gameData.doublelevel;
         autoprice = gameData.autoprice;
         autolevel = gameData.autolevel;
+        
     }
 
+
+    bgmusic.volume = initialvolume;
+    volumeslider.value = initialvolume;
+    volumevalue.textContent = Math.round(initialvolume * 100) + '%'
+    
+    
     scoredisplay.textContent = score;
     doublepricedisplay.textContent = doubleprice;
     doubleleveldisplay.textContent = doublelevel;
@@ -136,8 +154,6 @@ function resetprog() {
 
 
 
-const bgmusic = document.getElementById("bgmusic");
-bgmusic.volume = 0.3;
 
 function startMusic() {
     bgmusic.play().catch(() => {
@@ -151,12 +167,12 @@ function startMusic() {
     document.addEventListener('click', startMusic, {once: true});
 
 
-    const volumeslider = document.getElementById("volume-slider");
-    const volumevalue = document.getElementById("volume-value");
+
 
     volumeslider.addEventListener("input", () => {
         bgmusic.volume = volumeslider.value;
 
         volumevalue.textContent = Math.round(volumeslider.value * 100) + "%";
+        localStorage.setItem('bgvolume', volumeslider.value);
 
     });

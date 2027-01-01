@@ -1,0 +1,9 @@
+-create a roadmap with rewards
+
+-make a shop popup with more choice of purchase
+
+-add +numbers flying when u press on button
+
+-flying rewards around the screen 
+
+

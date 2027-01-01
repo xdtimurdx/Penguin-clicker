@@ -151,4 +151,12 @@ function startMusic() {
     document.addEventListener('click', startMusic, {once: true});
 
 
-    
+    const volumeslider = document.getElementById("volume-slider");
+    const volumevalue = document.getElementById("volume-value");
+
+    volumeslider.addEventListener("input", () => {
+        bgmusic.volume = volumeslider.value;
+
+        volumevalue.textContent = Math.round(volumeslider.value * 100) + "%";
+
+    });

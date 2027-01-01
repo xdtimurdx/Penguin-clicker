@@ -40,6 +40,8 @@
 
         <div id="overlaybg" onclick="popup()"></div>
 
+      
+      
         <div id="settingpopup">
 
             <button onclick="exit()"  class="exit">Close</button>
@@ -49,9 +51,11 @@
                  <button id="reset" onclick="resetprog()">Reset <br> Progress</button>
                  <button class="github" onclick="window.location.href='https://github.com/xdtimurdx'">github</button>
 
-            </div>
+            <div class="volume-control">
+            <label for="volume-slider">Volume: <span id="volume-value">30%</span></label>
+            <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.3">
 
-           
+
         </div>
 
         <audio id="bgmusic" src="music/music.mp3" loop></audio>

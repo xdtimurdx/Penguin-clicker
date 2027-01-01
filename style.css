@@ -205,13 +205,14 @@ body {
     transform: none;
     align-items: center;
     padding:10px;
-    padding-top, padding-bottom: 5px;
+    padding-top: 5px;
+    padding-bottom: 5px;
     font-size:large;
 
     height: 50px;
     width: auto;
 
-    top: 40px;
+    top: 50px;
     left: 50%;
     transform: translate(-50%, -50%);
     
@@ -229,19 +230,6 @@ body {
     left: 0;
     width: 1000%;
     height:1000%;
-}
-
-#reset {
-    height: 100px;
-    width: 100px;
-    display: flex;
-    position:relative;
-    background-color: var(--secondary);
-    color: var(--text-main);
-    text-align: center;
-    margin-left: 50%;
-
-
 }
 
 .settingbox {
@@ -267,5 +255,52 @@ body {
 }
 
 #reset {
+    height: 50px;
+    width: 100px;
+    display: absolute;
+    position:fixed;
+    background-color: var(--secondary);
+    color: var(--text-main);
+    text-align: center;
+    margin-top: 50%;
+
+    border: 3px solid var(--border);
+    border-radius: 5px;
+
+    pointer: cursor;
+
+}
+
+#reset:hover {
+    transform:scale(1.1);
+}
+
+#reset:active {
+    transform:scale(0.9);
+}
+
+
+.github {
+    display: fixed;
+    position: absolute;
+    height: 40px;
+    width: 100px;
+    margin-top: 75%;
+    padding:5px;
+
+    background-color: var(--secondary);
+    border: 3px solid var(--border);
+    color: var(--text-main);
+
+    pointer: cursor;
     
 }
+
+.github:hover {
+    transform: scale(1.1);
+}
+
+.github:active {
+    transform: scale(0.9);
+}
+

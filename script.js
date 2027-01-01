@@ -124,3 +124,4 @@ function exit() {
     document.getElementById('settingpopup').style.display = "none";;
     document.getElementById('overlaybg').style.display = "none";;
 }
+

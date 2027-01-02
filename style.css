@@ -322,17 +322,19 @@ body {
 
 #Total {
     position: fixed;
-    display: row;
+    display:block;
     background-color: var(--primary);
+
     text-align: center;
     border: 2px solid var(--border);
     border-radius: 3px;
     padding: 3px;
+    font-size: 25px;
+    align-items: center;
 
-    margin-bottom: 340px;
-    margin-top: 45px;
-    right: 50px;
-    
+    right: 90%;
+    transform: translate(50%, -50%);
+    bottom: 5%;
 }
 
 
